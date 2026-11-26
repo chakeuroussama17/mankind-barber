@@ -35,7 +35,7 @@
   <style>
     html, body { margin: 0; height: 100%; background: #0B0B0B; }
     /* Shown until Flutter paints; same spot as the intro curtain's logo. */
-    #splash { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #splash { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: flex; align-items: center; justify-content: center; }
     #splash img { height: 92px; opacity: 0; animation: fade 600ms ease-out 150ms forwards; }
     @keyframes fade { to { opacity: 1; } }
   </style>
@@ -50,6 +50,14 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <script>
+    // Remove the loading logo as soon as Flutter draws (fallback: 10 s).
+    (function () {
+      function hide() { var s = document.getElementById('splash'); if (s) s.remove(); }
+      window.addEventListener('flutter-first-frame', hide);
+      setTimeout(hide, 10000);
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
