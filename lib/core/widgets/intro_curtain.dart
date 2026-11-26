@@ -48,7 +48,13 @@ class _IntroCurtainState extends State<IntroCurtain>
     if (MediaQuery.disableAnimationsOf(context)) {
       WidgetsBinding.instance.addPostFrameCallback((_) => widget.onDone());
     } else {
-      _c.forward();
+      // Wait for the logo (max 700 ms) so it's on the curtain from the start.
+      Future.any([
+        precacheImage(const AssetImage(AppImages.logo), context),
+        Future<void>.delayed(const Duration(milliseconds: 700)),
+      ]).whenComplete(() {
+        if (mounted && !_c.isAnimating && _c.value == 0) _c.forward();
+      });
     }
   }
 

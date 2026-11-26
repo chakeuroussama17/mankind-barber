@@ -39,3 +39,8 @@ flutter:
     - assets/images/bg/
     - assets/images/services/
   uses-material-design: true
+
+dependency_overrides:
+  # Patched for release web builds of the demo; see third_party/fake_cloud_firestore/PATCHED.md
+  fake_cloud_firestore:
+    path: third_party/fake_cloud_firestore
