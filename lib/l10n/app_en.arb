@@ -1,0 +1,566 @@
+{
+  "@@locale": "en",
+  "appName": "The Mankind Barber",
+  "loginTitle": "Welcome back",
+  "loginSubtitle": "Sign in to book your next cut",
+  "signupTitle": "Create your account",
+  "signupSubtitle": "Book cuts and earn rewards",
+  "nameLabel": "Full name",
+  "emailLabel": "Email",
+  "passwordLabel": "Password",
+  "forgotPassword": "Forgot password?",
+  "signIn": "Sign in",
+  "signUp": "Sign up",
+  "orContinueWith": "or continue with",
+  "continueWithGoogle": "Continue with Google",
+  "noAccount": "Don't have an account?",
+  "createAccount": "Create account",
+  "haveAccount": "Already have an account?",
+  "signOut": "Sign out",
+  "passwordResetSent": "We sent a reset link to {email}",
+  "@passwordResetSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "enterEmailFirst": "Enter your email to reset your password",
+  "fieldRequired": "Required",
+  "invalidEmail": "Invalid email",
+  "passwordTooShort": "Password must be at least 6 characters",
+  "authErrorInvalidCredentials": "Wrong email or password",
+  "authErrorEmailInUse": "This email is already in use",
+  "authErrorWeakPassword": "Password is too weak",
+  "authErrorNetwork": "No connection. Check your internet.",
+  "authErrorTooManyRequests": "Too many attempts. Please wait a moment.",
+  "authErrorUnknown": "Couldn't sign in. Please try again.",
+  "navHome": "Home",
+  "navSearch": "Search",
+  "navFavorites": "Favourites",
+  "navProfile": "Profile",
+  "navAgenda": "Agenda",
+  "navSchedule": "Hours",
+  "navAdmin": "Admin",
+  "helloName": "Hello, {name}",
+  "@helloName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roleClient": "Client",
+  "roleBarber": "Barber",
+  "roleAdmin": "Admin",
+  "loading": "Loading...",
+  "errorGeneric": "Something went wrong",
+  "retry": "Try again",
+  "comingSoon": "Coming soon",
+  "comingSoonPhase": "This screen will be built in phase {phase}.",
+  "@comingSoonPhase": {
+    "placeholders": {
+      "phase": {
+        "type": "int"
+      }
+    }
+  },
+  "language": "Language",
+  "languageEnglish": "English",
+  "languageMalay": "Bahasa Melayu",
+  "demoModeHint": "DEMO MODE · tap to fill",
+  "homeSubtitle": "Ready for a fresh cut?",
+  "searchHint": "Search barbers or services",
+  "ourBarbers": "Our barbers",
+  "ourServices": "Services",
+  "seeAll": "See all",
+  "fromPrice": "From {price}",
+  "@fromPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewsCount": "{count, plural, =1{1 review} other{{count} reviews}}",
+  "@reviewsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "servicesCount": "{count, plural, =1{1 service} other{{count} services}}",
+  "@servicesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHours": "{hours} h",
+  "@durationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "durationHoursMinutes": "{hours} h {minutes} min",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "noBarbersTitle": "No barbers yet",
+  "noBarbersMessage": "Please check back soon.",
+  "searchEmptyTitle": "No results",
+  "searchEmptyMessage": "Try another name or service.",
+  "filterAll": "All",
+  "favoritesEmptyTitle": "No favourites yet",
+  "favoritesEmptyMessage": "Tap the heart on a barber to save them here.",
+  "addFavorite": "Add to favourites",
+  "removeFavorite": "Remove from favourites",
+  "aboutBarber": "About",
+  "chooseDate": "Choose a day",
+  "today": "Today",
+  "closedDay": "Closed",
+  "dayOff": "Day off",
+  "openHours": "Open {start} – {end}",
+  "@openHours": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "breakHours": "Break {start} – {end}",
+  "@breakHours": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "bookNow": "Book now",
+  "barberNotFound": "Barber not found",
+  "navBookings": "Bookings",
+  "yourCart": "Your cart",
+  "clearCart": "Clear",
+  "remove": "Remove",
+  "cartEmptyTitle": "Your cart is empty",
+  "cartEmptyMessage": "Pick a service to get started.",
+  "browseServices": "Browse services",
+  "addAnotherService": "Add another service",
+  "viewCart": "View cart",
+  "cartItemsCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@cartItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addToCart": "Add to cart · {price}",
+  "@addToCart": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "addedToCartTitle": "Added to your cart",
+  "addedToCartMessage": "{service} with {barber}, {when}",
+  "@addedToCartMessage": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "barber": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "continueToCart": "Go to cart",
+  "inYourCart": "in your cart",
+  "chooseBarber": "Choose your barber",
+  "selectBarberHint": "Select a barber",
+  "noBarbersForService": "No barber offers this service right now.",
+  "chooseTime": "Choose a time",
+  "pickBarberFirst": "Pick a barber to see available times.",
+  "noSlotsTitle": "No free times",
+  "noSlotsMessage": "Try another day or barber.",
+  "morning": "Morning",
+  "afternoon": "Afternoon",
+  "evening": "Evening",
+  "backToBack": "Back-to-back",
+  "workingHours": "Working hours",
+  "upcomingDaysOff": "Upcoming days off",
+  "summary": "Summary",
+  "subtotal": "Subtotal",
+  "total": "Total",
+  "totalDuration": "Total time",
+  "paymentMethod": "Payment method",
+  "payAtShop": "Pay at the shop",
+  "payAtShopSubtitle": "Cash when you arrive",
+  "payOnline": "Online payment",
+  "vouchersSoon": "Vouchers & rewards: coming soon",
+  "confirmBooking": "Confirm booking · {price}",
+  "@confirmBooking": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "slotTakenError": "Sorry, one of your times was just taken. Please pick a new time.",
+  "slotPastError": "One of your times has already passed. Please pick a new time.",
+  "receipt": "Receipt",
+  "bookingConfirmed": "Booking confirmed!",
+  "receiptCode": "Booking code",
+  "showCodeHint": "Show this code at the counter. Please arrive 5 minutes early.",
+  "payCashAmount": "Pay {price} in cash at the shop",
+  "@payCashAmount": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "codeCopied": "Code copied",
+  "orderNotFound": "Receipt not found",
+  "viewMyBookings": "View my bookings",
+  "backToHome": "Back to home",
+  "myBookings": "My bookings",
+  "upcoming": "Upcoming",
+  "past": "Past",
+  "noUpcomingTitle": "No upcoming bookings",
+  "noUpcomingMessage": "Book a service and it will show up here.",
+  "noPastTitle": "No past bookings yet",
+  "statusConfirmed": "Confirmed",
+  "statusCompleted": "Completed",
+  "statusCancelled": "Cancelled",
+  "statusNoShow": "No-show",
+  "cancelBooking": "Cancel booking",
+  "cancelBookingConfirm": "Cancel {service} on {when}?",
+  "@cancelBookingConfirm": {
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "keepBooking": "Keep it",
+  "bookingCancelled": "Booking cancelled",
+  "cancelTooLate": "Can only be cancelled up to {hours} h before",
+  "@cancelTooLate": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "withBarber": "with {barber}",
+  "@withBarber": {
+    "placeholders": {
+      "barber": {
+        "type": "String"
+      }
+    }
+  },
+  "agendaAllBarbers": "All barbers",
+  "agendaBookingsCount": "{count, plural, =1{1 booking} other{{count} bookings}}",
+  "@agendaBookingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "agendaExpected": "Expected {price}",
+  "@agendaExpected": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "agendaEmptyTitle": "No bookings this day",
+  "agendaEmptyMessage": "New bookings appear here instantly.",
+  "agendaHint": "Mark each booking completed after the cut. That's what counts towards the client's loyalty rewards.",
+  "markCompleted": "Completed",
+  "markNoShow": "No-show",
+  "confirm": "Confirm",
+  "confirmNoShow": "Mark {client} as a no-show?",
+  "@confirmNoShow": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmShopCancel": "Cancel {client}'s booking? The time becomes free again.",
+  "@confirmShopCancel": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "markedCompleted": "Done! {client} now has {count} cuts.",
+  "@markedCompleted": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardEarnedTitle": "Reward earned!",
+  "rewardEarnedMessage": "{client} reached {count} cuts and got a {percent}% voucher ({code}).",
+  "@rewardEarnedMessage": {
+    "placeholders": {
+      "client": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "done": "Done",
+  "noBarberProfile": "This account isn't linked to a barber profile yet.",
+  "voucherApplied": "Voucher applied",
+  "addBreak": "Break",
+  "daysOffTitle": "Days off",
+  "addDayOff": "Add day off",
+  "noDaysOff": "No days off planned.",
+  "invalidHours": "Check the times: closing must be after opening, and breaks inside working hours.",
+  "save": "Save",
+  "saved": "Saved",
+  "adminBarbers": "Barbers",
+  "adminBarbersSub": "Profiles, services, app access",
+  "adminServices": "Services",
+  "adminServicesSub": "Prices, durations, pictures",
+  "adminClients": "Clients",
+  "adminClientsSub": "Cuts, rewards, vouchers",
+  "adminStats": "Statistics",
+  "adminStatsSub": "Bookings, revenue, top barber",
+  "adminSettings": "Settings & loyalty",
+  "adminSettingsSub": "Rewards, booking rules, promo banner",
+  "kpiBookingsToday": "Bookings today",
+  "kpiExpectedToday": "Expected today",
+  "newBarber": "New barber",
+  "editBarber": "Edit barber",
+  "profileSection": "Details",
+  "bioLabel": "Bio",
+  "photoUrlLabel": "Photo URL (optional)",
+  "photoUrlHint": "Paste a link to a photo. Uploads come with the real Firebase project.",
+  "activeLabel": "Visible to clients",
+  "hiddenLabel": "hidden",
+  "servicesOffered": "Services offered",
+  "pickAtLeastOneService": "Pick at least one service.",
+  "editHours": "Edit working hours",
+  "appAccess": "App access",
+  "accountLinked": "Has app access (account linked)",
+  "noAppAccess": "No app access yet",
+  "invitePending": "Invite pending: {email}",
+  "@invitePending": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "revoke": "Revoke",
+  "inviteEmail": "Barber's email",
+  "inviteHint": "When they sign up with this email they get barber access to their own agenda and hours. No email is sent; just tell them.",
+  "sendInvite": "Create invite",
+  "inviteSent": "Invite created for {email}",
+  "@inviteSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "malayFallbackHint": "Optional: leave empty to show the English text.",
+  "newService": "New service",
+  "editService": "Edit service",
+  "descriptionLabel": "Description",
+  "priceAndTime": "Price & time",
+  "priceLabel": "Price",
+  "invalidPrice": "Enter a valid price",
+  "durationLabel": "Duration",
+  "pictureSection": "Picture",
+  "searchClients": "Search by name, email or phone",
+  "cutsCount": "{count, plural, =1{1 cut} other{{count} cuts}}",
+  "@cutsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nextRewardIn": "{count, plural, =1{1 to next reward} other{{count} to next reward}}",
+  "@nextRewardIn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giveVoucher": "Give a voucher",
+  "percentOff": "{percent}% off",
+  "@percentOff": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "validFor": "Valid for",
+  "daysCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "voucherGiven": "Voucher {code} given to {client}",
+  "@voucherGiven": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "client": {
+        "type": "String"
+      }
+    }
+  },
+  "noVouchersAdmin": "No vouchers yet.",
+  "loyaltySection": "Loyalty",
+  "loyaltyEnabled": "Loyalty rewards",
+  "loyaltyExplain": "Every {cuts} completed cuts, the client automatically gets {percent}% off.",
+  "@loyaltyExplain": {
+    "placeholders": {
+      "cuts": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "cutsPerReward": "Cuts per reward",
+  "rewardPercent": "Reward discount",
+  "voucherValidity": "Voucher valid for",
+  "bookingRules": "Booking rules",
+  "cancelNotice": "Cancel up to (before)",
+  "leadTime": "Book at least (ahead)",
+  "promoSection": "Promo banner",
+  "promoActive": "Show on Home",
+  "promoTitle": "Title",
+  "promoSubtitle": "Subtitle",
+  "statsRangeHint": "Includes bookings already made for the coming days.",
+  "noStatsYet": "No bookings in this period yet.",
+  "kpiRevenue": "Revenue",
+  "revenueNote": "Completed bookings, after vouchers. Cash is collected at the shop.",
+  "kpiBookings": "Bookings",
+  "kpiCompleted": "Completed",
+  "kpiBookedAhead": "Booked ahead",
+  "kpiNoShowsCancelled": "No-shows · cancelled",
+  "cutsByBarber": "Completed cuts by barber",
+  "bookingsByService": "Bookings by service",
+  "editProfile": "Edit profile",
+  "phoneLabel": "Phone",
+  "addPhoneHint": "Add your phone number",
+  "loyaltyCardTitle": "Loyalty",
+  "cutsProgress": "{done} of {total} cuts",
+  "@cutsProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardRemaining": "{count, plural, =1{1 more cut to unlock {percent}% off} other{{count} more cuts to unlock {percent}% off}}",
+  "@rewardRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "myVouchers": "Vouchers",
+  "showHistory": "History",
+  "showActive": "Active",
+  "noVouchers": "No vouchers yet. Complete cuts to earn rewards.",
+  "noVoucherHistory": "No used or expired vouchers.",
+  "offLabel": "OFF",
+  "loyaltyReward": "Loyalty reward",
+  "giftFromShop": "Gift from the shop",
+  "expiresOn": "Expires {date}",
+  "@expiresOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "voucherReserved": "Applied to an upcoming booking",
+  "voucherUsed": "Used",
+  "voucherExpired": "Expired",
+  "payOnlineSoonDetail": "Pay by card or FPX in the app. For now, pay at the shop.",
+  "applyVoucher": "Apply a voucher",
+  "voucherDiscount": "Voucher ({percent}%)",
+  "@voucherDiscount": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "noVouchersYetHint": "Every few cuts you earn a discount voucher.",
+  "voucherUnavailable": "That voucher can't be used any more."
+}

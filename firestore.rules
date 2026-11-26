@@ -1,0 +1,255 @@
+rules_version = '2';
+
+// Roles live in users/{uid}.role and are enforced here, not only in the UI.
+// Deny by default: anything not matched below is rejected.
+//
+// TODO(cloud-functions): loyalty counters and voucher issuing currently run
+// client-side in transactions. Move them to Cloud Functions (Blaze plan) so
+// these rules can stay strict and simple.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function userPath(id) { return /databases/$(database)/documents/users/$(id); }
+    function hasProfile() { return signedIn() && exists(userPath(uid())); }
+    function me() { return get(userPath(uid())).data; }
+    function isAdmin() { return hasProfile() && me().role == 'admin'; }
+    function isStaff() { return hasProfile() && me().role in ['barber', 'admin']; }
+    function myBarberId() { return me().get('barberId', null); }
+    function tokenEmail() { return request.auth.token.email.lower(); }
+
+    function incoming() { return request.resource.data; }
+    function onlyChanges(keys) {
+      return incoming().diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+    function optionalString(v, max) { return v == null || (v is string && v.size() <= max); }
+
+    // ---------- users ----------
+    match /users/{userId} {
+      // Staff see client profiles (name, phone, cuts) for their agenda.
+      allow read: if signedIn() && (uid() == userId || isStaff());
+
+      // Self sign-up creates a plain client with zero cuts, or a barber when
+      // the admin invited this email (invite accepted in the same batch).
+      // TODO(hardening): require request.auth.token.email_verified for the
+      // invite path once email verification is added to sign-up.
+      allow create: if signedIn() && uid() == userId
+        && (validNewProfile('client', null) || validInvitedBarber());
+
+      allow update: if signedIn() && (
+        // Users may edit their own profile fields, never role or counters.
+        (uid() == userId
+          && onlyChanges(['name', 'phone', 'photoUrl', 'favoriteBarberIds'])
+          && incoming().name is string && incoming().name.size() <= 80
+          && optionalString(incoming().get('phone', null), 30)
+          && incoming().favoriteBarberIds is list
+          && incoming().favoriteBarberIds.size() <= 50)
+        // Admin links/unlinks barbers. Admins cannot change their own role,
+        // and cannot create new admins from the app.
+        || (isAdmin() && uid() != userId
+          && onlyChanges(['role', 'barberId'])
+          && incoming().role in ['client', 'barber'])
+        // Staff add exactly one cut when they complete one of the client's
+        // bookings (same transaction flips the booking to completed).
+        || (isStaff()
+          && onlyChanges(['completedCuts'])
+          && incoming().completedCuts == resource.data.get('completedCuts', 0) + 1)
+      );
+
+      allow delete: if false;
+
+      function validInvitedBarber() {
+        let invite = get(/databases/$(database)/documents/barberInvites/$(tokenEmail())).data;
+        return invite.status == 'pending'
+          && validNewProfile('barber', invite.barberId);
+      }
+
+      function validNewProfile(role, barberId) {
+        let d = incoming();
+        return d.keys().hasOnly(['name', 'email', 'role', 'phone', 'photoUrl', 'barberId',
+                                 'completedCuts', 'favoriteBarberIds', 'createdAt'])
+          && d.role == role
+          && d.get('barberId', null) == barberId
+          && d.completedCuts == 0
+          && d.favoriteBarberIds == []
+          && d.name is string && d.name.size() <= 80
+          && d.email == tokenEmail()
+          && optionalString(d.get('phone', null), 30)
+          && optionalString(d.get('photoUrl', null), 2048)
+          && d.createdAt == request.time;
+      }
+    }
+
+    // ---------- settings (single doc: settings/app) ----------
+    match /settings/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // ---------- services ----------
+    match /services/{serviceId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // ---------- barbers ----------
+    match /barbers/{barberId} {
+      allow read: if signedIn();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        // A barber manages their own schedule and bio, nothing else.
+        || (isStaff() && myBarberId() == barberId
+            && onlyChanges(['workingHours', 'daysOff', 'bio', 'photoUrl']))
+        // The invited person links themselves while accepting the invite.
+        || (signedIn()
+            && onlyChanges(['userId'])
+            && incoming().userId == uid()
+            && getAfter(/databases/$(database)/documents/barberInvites/$(tokenEmail())).data.barberId == barberId
+            && getAfter(/databases/$(database)/documents/barberInvites/$(tokenEmail())).data.acceptedBy == uid());
+    }
+
+    // ---------- barber invites (doc id = lowercase email) ----------
+    match /barberInvites/{email} {
+      allow read: if isAdmin() || (signedIn() && tokenEmail() == email);
+      allow write: if isAdmin();
+      // The invitee accepts it (once) while creating their barber profile.
+      allow update: if signedIn() && tokenEmail() == email
+        && resource.data.status == 'pending'
+        && onlyChanges(['status', 'acceptedBy', 'acceptedAt'])
+        && incoming().status == 'accepted'
+        && incoming().acceptedBy == uid()
+        && getAfter(userPath(uid())).data.barberId == resource.data.barberId;
+    }
+
+    // ---------- slot locks: barbers/{barberId}/slotLocks/{yyyyMMdd_HHmm} ----------
+    // One doc per occupied 15-min block. Contains no personal data, so any
+    // signed-in user can read them to compute availability. A lock can only
+    // be created together with the booking that claims it, and never
+    // overwritten, so two bookings can't take the same block.
+    match /barbers/{barberId}/slotLocks/{lockId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && incoming().clientId == uid()
+        && lockClaimedBy(incoming().bookingId, barberId, lockId);
+      allow update: if false;
+      // Freed when the owning booking is cancelled (in the same transaction),
+      // or by staff.
+      allow delete: if isStaff()
+        || (signedIn()
+            && getAfter(bookingPath(resource.data.bookingId)).data.clientId == uid()
+            && getAfter(bookingPath(resource.data.bookingId)).data.status == 'cancelled');
+    }
+
+    function bookingPath(id) { return /databases/$(database)/documents/bookings/$(id); }
+    function lockClaimedBy(bookingId, barberId, lockId) {
+      let b = getAfter(bookingPath(bookingId)).data;
+      return b.clientId == uid() && b.barberId == barberId && lockId in b.lockIds;
+    }
+
+    // ---------- bookings: one service, one barber, one time ----------
+    match /bookings/{bookingId} {
+      allow read: if signedIn() && (
+        resource.data.clientId == uid()
+        || isAdmin()
+        || (isStaff() && resource.data.barberId == myBarberId()));
+
+      allow create: if signedIn() && validNewBooking();
+
+      allow update: if signedIn() && (
+        // Client cancels their own confirmed booking with enough notice.
+        (resource.data.clientId == uid()
+          && onlyChanges(['status', 'cancelledAt'])
+          && resource.data.status == 'confirmed'
+          && incoming().status == 'cancelled'
+          && resource.data.startAt > request.time + duration.value(noticeHours(), 'h'))
+        // Staff settle the booking: admin for any barber, barbers for their own.
+        || ((isAdmin() || (isStaff() && resource.data.barberId == myBarberId()))
+          && resource.data.status == 'confirmed'
+          && incoming().status in ['completed', 'noShow', 'cancelled']
+          && onlyChanges(['status', 'paymentStatus', 'completedAt', 'cancelledAt', 'statusBy']))
+      );
+
+      allow delete: if false;
+
+      function noticeHours() {
+        return get(/databases/$(database)/documents/settings/app).data.get('minCancelNoticeHours', 2);
+      }
+
+      function validNewBooking() {
+        let d = incoming();
+        let service = get(/databases/$(database)/documents/services/$(d.serviceId)).data;
+        let barber = get(/databases/$(database)/documents/barbers/$(d.barberId)).data;
+        return d.clientId == uid()
+          && d.status == 'confirmed'
+          && d.paymentMethod == 'cash_at_shop'
+          && d.paymentStatus == 'unpaid'
+          // Price and duration must match the catalog (no tampering).
+          && service.active == true
+          && d.priceCents == service.priceCents
+          && d.durationMinutes == service.durationMinutes
+          && barber.active == true
+          && d.serviceId in barber.serviceIds
+          && d.startAt is timestamp && d.startAt > request.time
+          && d.endAt == d.startAt + duration.value(d.durationMinutes, 'm')
+          // Every claimed block must be locked in the same transaction.
+          && d.lockIds is list
+          && d.lockIds.size() == math.ceil(d.durationMinutes / 15)
+          && existsAfter(/databases/$(database)/documents/barbers/$(d.barberId)/slotLocks/$(d.lockIds[0]))
+          && existsAfter(/databases/$(database)/documents/barbers/$(d.barberId)/slotLocks/$(d.lockIds[d.lockIds.size() - 1]));
+      }
+    }
+
+    // ---------- orders: the receipt for one checkout ----------
+    match /orders/{orderId} {
+      allow read: if signedIn() && (resource.data.clientId == uid() || isAdmin());
+      // Line items are a snapshot for the receipt; the bookings they point
+      // to are validated individually above.
+      // TODO(cloud-functions): compute totals server-side.
+      allow create: if signedIn()
+        && incoming().clientId == uid()
+        && incoming().status == 'confirmed'
+        && incoming().paymentStatus == 'unpaid'
+        && incoming().code is string && incoming().code.size() <= 16
+        && incoming().items is list && incoming().items.size() <= 10;
+      allow update, delete: if false;
+    }
+
+    // ---------- vouchers ----------
+    // TODO(cloud-functions): issue loyalty vouchers from a trigger instead.
+    match /vouchers/{voucherId} {
+      allow read: if signedIn() && (resource.data.clientId == uid() || isStaff());
+
+      // Loyalty rewards are issued by staff in the "completed" transaction;
+      // manual vouchers by the admin.
+      allow create: if isStaff()
+        && incoming().status == 'active'
+        && incoming().percent is int
+        && incoming().percent > 0 && incoming().percent <= 100
+        && incoming().expiresAt > request.time
+        && (isAdmin() || incoming().source == 'loyalty');
+
+      allow update: if signedIn() && (
+        // Client reserves an active voucher for an order at checkout...
+        (resource.data.clientId == uid()
+          && resource.data.status == 'active'
+          && resource.data.expiresAt > request.time
+          && incoming().status == 'reserved'
+          && onlyChanges(['status', 'orderId'])
+          && getAfter(/databases/$(database)/documents/orders/$(incoming().orderId)).data.clientId == uid())
+        // ...or gets it back when cancelling.
+        || (resource.data.clientId == uid()
+          && resource.data.status == 'reserved'
+          && incoming().status == 'active'
+          && onlyChanges(['status', 'orderId']))
+        // Staff mark it used (completed) or release it (no-show/cancel).
+        || (isStaff()
+          && resource.data.status == 'reserved'
+          && incoming().status in ['used', 'active']
+          && onlyChanges(['status', 'usedAt', 'orderId']))
+      );
+      allow delete: if isAdmin();
+    }
+  }
+}

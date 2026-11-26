@@ -1,0 +1,812 @@
+{
+  "_comment": "Single source of sample data. Used by demo mode (lib/demo) and the emulator seed script (tool/seed). Prices are in sen (RM 1 = 100).",
+  "settings": {
+    "shopName": "BarberApp",
+    "timezone": "Asia/Kuala_Lumpur",
+    "currency": "MYR",
+    "slotStepMinutes": 15,
+    "bookingWindowDays": 30,
+    "minCancelNoticeHours": 2,
+    "loyalty": {
+      "enabled": true,
+      "cutsPerReward": 5,
+      "rewardPercent": 20,
+      "voucherValidityDays": 30
+    },
+    "promoBanner": {
+      "active": true,
+      "title": {
+        "en": "20% Off",
+        "ms": "Diskaun 20%"
+      },
+      "subtitle": {
+        "en": "On your 5th cut with us",
+        "ms": "Untuk potongan ke-5 anda bersama kami"
+      },
+      "imageUrl": "assets/images/bg/tools.jpg"
+    },
+    "minLeadMinutes": 30
+  },
+  "services": [
+    {
+      "id": "haircut",
+      "name": {
+        "en": "Haircut",
+        "ms": "Potong Rambut"
+      },
+      "priceCents": 3500,
+      "durationMinutes": 30,
+      "description": {
+        "en": "A classic cut tailored to your face shape, finished with a neck shave and styling.",
+        "ms": "Potongan klasik mengikut bentuk wajah anda, siap dengan cukur leher dan penggayaan."
+      },
+      "icon": "content_cut",
+      "imageUrl": "assets/images/services/haircut.jpg"
+    },
+    {
+      "id": "skin-fade",
+      "name": {
+        "en": "Skin Fade",
+        "ms": "Skin Fade"
+      },
+      "priceCents": 4000,
+      "durationMinutes": 45,
+      "description": {
+        "en": "Seamless fade down to the skin, sharp line-up and texture on top.",
+        "ms": "Fade licin hingga ke kulit, line-up tajam dan tekstur di bahagian atas."
+      },
+      "icon": "gradient",
+      "imageUrl": "assets/images/services/skin-fade.jpg"
+    },
+    {
+      "id": "beard-trim",
+      "name": {
+        "en": "Beard Trim",
+        "ms": "Rapi Janggut"
+      },
+      "priceCents": 2000,
+      "durationMinutes": 15,
+      "description": {
+        "en": "Shape, trim and line-up for a clean, defined beard. Includes beard oil.",
+        "ms": "Bentuk, rapi dan line-up untuk janggut yang kemas. Termasuk minyak janggut."
+      },
+      "icon": "face",
+      "imageUrl": "assets/images/services/beard-trim.jpg"
+    },
+    {
+      "id": "haircut-beard",
+      "name": {
+        "en": "Haircut + Beard",
+        "ms": "Potong Rambut + Janggut"
+      },
+      "priceCents": 5000,
+      "durationMinutes": 60,
+      "description": {
+        "en": "Our full package: haircut plus beard trim and line-up. Best value.",
+        "ms": "Pakej penuh: potong rambut serta rapi dan line-up janggut. Paling berbaloi."
+      },
+      "icon": "auto_awesome",
+      "imageUrl": "assets/images/services/haircut-beard.jpg"
+    },
+    {
+      "id": "hot-towel-shave",
+      "name": {
+        "en": "Hot Towel Shave",
+        "ms": "Cukur Tuala Panas"
+      },
+      "priceCents": 3000,
+      "durationMinutes": 30,
+      "description": {
+        "en": "Traditional straight-razor shave with hot towels and a cooling balm.",
+        "ms": "Cukur tradisional dengan pisau cukur, tuala panas dan balm penyejuk."
+      },
+      "icon": "spa",
+      "imageUrl": "assets/images/services/hot-towel-shave.jpg"
+    },
+    {
+      "id": "kids-haircut",
+      "name": {
+        "en": "Kids Haircut",
+        "ms": "Potong Rambut Kanak-kanak"
+      },
+      "priceCents": 2500,
+      "durationMinutes": 30,
+      "description": {
+        "en": "Gentle, fun haircut for kids aged 12 and under.",
+        "ms": "Potongan rambut yang lembut dan seronok untuk kanak-kanak 12 tahun ke bawah."
+      },
+      "icon": "child_care",
+      "imageUrl": "assets/images/services/kids-haircut.jpg"
+    },
+    {
+      "id": "wash-style",
+      "name": {
+        "en": "Wash & Style",
+        "ms": "Cuci & Gaya"
+      },
+      "priceCents": 1500,
+      "durationMinutes": 15,
+      "description": {
+        "en": "Shampoo, scalp massage and blow-dry styling.",
+        "ms": "Syampu, urutan kulit kepala dan penggayaan blow-dry."
+      },
+      "icon": "water_drop",
+      "imageUrl": "assets/images/services/wash-style.jpg"
+    },
+    {
+      "id": "eyebrow",
+      "name": {
+        "en": "Eyebrow Shaping",
+        "ms": "Bentuk Kening"
+      },
+      "priceCents": 1000,
+      "durationMinutes": 15,
+      "description": {
+        "en": "Clean up and shape your brows with razor or thread.",
+        "ms": "Kemaskan dan bentukkan kening dengan pisau cukur atau benang."
+      },
+      "icon": "visibility",
+      "imageUrl": "assets/images/services/eyebrow.jpg"
+    },
+    {
+      "id": "hair-colour",
+      "name": {
+        "en": "Hair Colour",
+        "ms": "Warna Rambut"
+      },
+      "priceCents": 8000,
+      "durationMinutes": 90,
+      "description": {
+        "en": "Full colour or highlights with premium, ammonia-free products.",
+        "ms": "Warna penuh atau highlight dengan produk premium tanpa ammonia."
+      },
+      "icon": "palette",
+      "imageUrl": "assets/images/services/hair-colour.jpg"
+    },
+    {
+      "id": "perm",
+      "name": {
+        "en": "Perm",
+        "ms": "Kerinting Rambut"
+      },
+      "priceCents": 12000,
+      "durationMinutes": 120,
+      "description": {
+        "en": "Lasting curls or texture perm, consultation included.",
+        "ms": "Kerinting tahan lama atau perm tekstur, termasuk konsultasi."
+      },
+      "icon": "waves",
+      "imageUrl": "assets/images/services/perm.jpg"
+    }
+  ],
+  "schedules": {
+    "_comment": "Keys are ISO weekdays (1 = Monday ... 7 = Sunday). Times are shop-local.",
+    "standard": {
+      "1": {
+        "open": false
+      },
+      "2": {
+        "open": true,
+        "start": "10:00",
+        "end": "21:00",
+        "breaks": [
+          {
+            "start": "13:00",
+            "end": "14:00"
+          }
+        ]
+      },
+      "3": {
+        "open": true,
+        "start": "10:00",
+        "end": "21:00",
+        "breaks": [
+          {
+            "start": "13:00",
+            "end": "14:00"
+          }
+        ]
+      },
+      "4": {
+        "open": true,
+        "start": "10:00",
+        "end": "21:00",
+        "breaks": [
+          {
+            "start": "13:00",
+            "end": "14:00"
+          }
+        ]
+      },
+      "5": {
+        "open": true,
+        "start": "10:00",
+        "end": "21:00",
+        "breaks": [
+          {
+            "start": "12:30",
+            "end": "14:30"
+          }
+        ]
+      },
+      "6": {
+        "open": true,
+        "start": "09:00",
+        "end": "22:00",
+        "breaks": [
+          {
+            "start": "13:00",
+            "end": "14:00"
+          }
+        ]
+      },
+      "7": {
+        "open": true,
+        "start": "09:00",
+        "end": "22:00",
+        "breaks": [
+          {
+            "start": "13:00",
+            "end": "14:00"
+          }
+        ]
+      }
+    },
+    "late": {
+      "1": {
+        "open": true,
+        "start": "14:00",
+        "end": "23:00",
+        "breaks": [
+          {
+            "start": "18:30",
+            "end": "19:30"
+          }
+        ]
+      },
+      "2": {
+        "open": false
+      },
+      "3": {
+        "open": true,
+        "start": "14:00",
+        "end": "23:00",
+        "breaks": [
+          {
+            "start": "18:30",
+            "end": "19:30"
+          }
+        ]
+      },
+      "4": {
+        "open": true,
+        "start": "14:00",
+        "end": "23:00",
+        "breaks": [
+          {
+            "start": "18:30",
+            "end": "19:30"
+          }
+        ]
+      },
+      "5": {
+        "open": true,
+        "start": "14:00",
+        "end": "23:00",
+        "breaks": [
+          {
+            "start": "18:30",
+            "end": "19:30"
+          }
+        ]
+      },
+      "6": {
+        "open": true,
+        "start": "11:00",
+        "end": "23:00",
+        "breaks": [
+          {
+            "start": "15:00",
+            "end": "16:00"
+          }
+        ]
+      },
+      "7": {
+        "open": true,
+        "start": "11:00",
+        "end": "23:00",
+        "breaks": [
+          {
+            "start": "15:00",
+            "end": "16:00"
+          }
+        ]
+      }
+    },
+    "weekdays": {
+      "1": {
+        "open": true,
+        "start": "09:00",
+        "end": "18:00",
+        "breaks": [
+          {
+            "start": "13:00",
+            "end": "14:00"
+          }
+        ]
+      },
+      "2": {
+        "open": true,
+        "start": "09:00",
+        "end": "18:00",
+        "breaks": [
+          {
+            "start": "13:00",
+            "end": "14:00"
+          }
+        ]
+      },
+      "3": {
+        "open": true,
+        "start": "09:00",
+        "end": "18:00",
+        "breaks": [
+          {
+            "start": "13:00",
+            "end": "14:00"
+          }
+        ]
+      },
+      "4": {
+        "open": true,
+        "start": "09:00",
+        "end": "18:00",
+        "breaks": [
+          {
+            "start": "13:00",
+            "end": "14:00"
+          }
+        ]
+      },
+      "5": {
+        "open": true,
+        "start": "09:00",
+        "end": "18:00",
+        "breaks": [
+          {
+            "start": "12:30",
+            "end": "14:30"
+          }
+        ]
+      },
+      "6": {
+        "open": false
+      },
+      "7": {
+        "open": false
+      }
+    }
+  },
+  "barbers": [
+    {
+      "id": "barber-farhan",
+      "name": "Farhan",
+      "userId": "admin-uid",
+      "bio": {
+        "en": "Founder of the shop. Classic cuts and straight-razor work.",
+        "ms": "Pengasas kedai. Pakar potongan klasik dan pisau cukur."
+      },
+      "rating": 4.9,
+      "ratingCount": 212,
+      "schedule": "standard",
+      "serviceIds": [
+        "haircut",
+        "skin-fade",
+        "beard-trim",
+        "haircut-beard",
+        "hot-towel-shave",
+        "kids-haircut",
+        "wash-style",
+        "eyebrow",
+        "hair-colour",
+        "perm"
+      ],
+      "daysOff": [
+        "2026-12-25",
+        "2027-01-01"
+      ]
+    },
+    {
+      "id": "barber-asyraf",
+      "name": "Asyraf",
+      "userId": "barber-asyraf-uid",
+      "bio": {
+        "en": "Skin fades, tapers and modern textured cuts.",
+        "ms": "Skin fade, taper dan potongan moden bertekstur."
+      },
+      "rating": 4.8,
+      "ratingCount": 164,
+      "schedule": "standard",
+      "serviceIds": [
+        "haircut",
+        "skin-fade",
+        "haircut-beard",
+        "wash-style"
+      ],
+      "daysOff": [
+        "2026-12-25",
+        "2027-01-01",
+        "2027-02-17"
+      ]
+    },
+    {
+      "id": "barber-arjun",
+      "name": "Arjun Kumar",
+      "userId": null,
+      "bio": {
+        "en": "Beard sculpting and hot towel shaves.",
+        "ms": "Pakar bentuk janggut dan cukur tuala panas."
+      },
+      "rating": 4.8,
+      "ratingCount": 137,
+      "schedule": "late",
+      "serviceIds": [
+        "beard-trim",
+        "haircut-beard",
+        "hot-towel-shave",
+        "eyebrow"
+      ],
+      "daysOff": [
+        "2026-11-08",
+        "2026-12-25"
+      ]
+    },
+    {
+      "id": "barber-aiman",
+      "name": "Aiman Zulkifli",
+      "userId": null,
+      "bio": {
+        "en": "Patient with kids, sharp with classics.",
+        "ms": "Sabar dengan kanak-kanak, kemas dengan potongan klasik."
+      },
+      "rating": 4.7,
+      "ratingCount": 98,
+      "schedule": "weekdays",
+      "serviceIds": [
+        "haircut",
+        "kids-haircut",
+        "wash-style",
+        "eyebrow"
+      ],
+      "daysOff": [
+        "2026-12-25",
+        "2027-01-01"
+      ]
+    },
+    {
+      "id": "barber-weijie",
+      "name": "Tan Wei Jie",
+      "userId": null,
+      "bio": {
+        "en": "Colour, perms and Korean-style cuts.",
+        "ms": "Warna, kerinting dan potongan gaya Korea."
+      },
+      "rating": 4.7,
+      "ratingCount": 85,
+      "schedule": "standard",
+      "serviceIds": [
+        "haircut",
+        "hair-colour",
+        "perm",
+        "wash-style"
+      ],
+      "daysOff": [
+        "2027-02-17",
+        "2027-02-18"
+      ]
+    },
+    {
+      "id": "barber-faris",
+      "name": "Faris Iskandar",
+      "userId": null,
+      "bio": {
+        "en": "Clean lines, quick service, great conversation.",
+        "ms": "Garisan kemas, servis pantas, borak pun best."
+      },
+      "rating": 4.6,
+      "ratingCount": 73,
+      "schedule": "late",
+      "serviceIds": [
+        "haircut",
+        "skin-fade",
+        "beard-trim",
+        "haircut-beard"
+      ],
+      "daysOff": [
+        "2026-12-25"
+      ]
+    },
+    {
+      "id": "barber-ravi",
+      "name": "Ravi Shankar",
+      "userId": null,
+      "bio": {
+        "en": "Twenty years behind the chair. Old-school precision.",
+        "ms": "Dua puluh tahun pengalaman. Ketelitian gaya lama."
+      },
+      "rating": 4.6,
+      "ratingCount": 51,
+      "schedule": "weekdays",
+      "serviceIds": [
+        "haircut",
+        "beard-trim",
+        "hot-towel-shave",
+        "kids-haircut"
+      ],
+      "daysOff": [
+        "2026-12-25",
+        "2027-01-01"
+      ]
+    },
+    {
+      "id": "barber-amir",
+      "name": "Amir Hakim",
+      "userId": null,
+      "bio": {
+        "en": "New to the team. Fades and line-ups.",
+        "ms": "Ahli baharu pasukan. Fade dan line-up."
+      },
+      "rating": 4.5,
+      "ratingCount": 12,
+      "schedule": "standard",
+      "serviceIds": [
+        "haircut",
+        "skin-fade",
+        "beard-trim"
+      ],
+      "daysOff": []
+    }
+  ],
+  "users": [
+    {
+      "uid": "admin-uid",
+      "email": "admin@barberapp.test",
+      "password": "admin123",
+      "name": "Farhan",
+      "role": "admin",
+      "barberId": "barber-farhan",
+      "phone": "+60 12-345 6789"
+    },
+    {
+      "uid": "barber-asyraf-uid",
+      "email": "asyraf@barberapp.test",
+      "password": "barber123",
+      "name": "Asyraf",
+      "role": "barber",
+      "barberId": "barber-asyraf",
+      "phone": "+60 16-221 8890"
+    },
+    {
+      "uid": "client-uid",
+      "email": "client@barberapp.test",
+      "password": "client123",
+      "name": "Nurul Aisyah",
+      "role": "client",
+      "completedCuts": 4,
+      "phone": "+60 11-2345 6677",
+      "favoriteBarberIds": [
+        "barber-asyraf",
+        "barber-arjun"
+      ]
+    },
+    {
+      "uid": "client-irfan",
+      "email": "irfan@example.com",
+      "name": "Muhammad Irfan",
+      "role": "client",
+      "completedCuts": 4
+    },
+    {
+      "uid": "client-jason",
+      "email": "jason.wong@example.com",
+      "name": "Jason Wong",
+      "role": "client",
+      "completedCuts": 12
+    },
+    {
+      "uid": "client-priya",
+      "email": "priya@example.com",
+      "name": "Priya Devi",
+      "role": "client",
+      "completedCuts": 1
+    },
+    {
+      "uid": "client-faiz",
+      "email": "faiz@example.com",
+      "name": "Ahmad Faiz",
+      "role": "client",
+      "completedCuts": 7
+    },
+    {
+      "uid": "client-kevin",
+      "email": "kevin.tan@example.com",
+      "name": "Kevin Tan",
+      "role": "client",
+      "completedCuts": 0
+    },
+    {
+      "uid": "client-siti",
+      "email": "siti@example.com",
+      "name": "Siti Aminah Ismail",
+      "role": "client",
+      "completedCuts": 2
+    },
+    {
+      "uid": "client-harish",
+      "email": "harish@example.com",
+      "name": "Harish Kumar",
+      "role": "client",
+      "completedCuts": 9
+    },
+    {
+      "uid": "client-ryan",
+      "email": "ryan.ng@example.com",
+      "name": "Ryan Ng",
+      "role": "client",
+      "completedCuts": 5
+    },
+    {
+      "uid": "client-farah",
+      "email": "farah@example.com",
+      "name": "Farah Ain",
+      "role": "client",
+      "completedCuts": 6
+    }
+  ],
+  "barberInvites": [
+    {
+      "email": "amir@barberapp.test",
+      "barberId": "barber-amir",
+      "status": "pending",
+      "invitedBy": "admin-uid"
+    }
+  ],
+  "sampleBookings": [
+    {
+      "_comment": "dayOffset is relative to today; moved to the barber's next working day if needed. Times fit every schedule."
+    },
+    {
+      "clientUid": "client-uid",
+      "barberId": "barber-asyraf",
+      "serviceId": "haircut-beard",
+      "dayOffset": 0,
+      "time": "17:30"
+    },
+    {
+      "clientUid": "client-jason",
+      "barberId": "barber-asyraf",
+      "serviceId": "skin-fade",
+      "dayOffset": 0,
+      "time": "15:00"
+    },
+    {
+      "clientUid": "client-priya",
+      "barberId": "barber-asyraf",
+      "serviceId": "haircut",
+      "dayOffset": 0,
+      "time": "16:30"
+    },
+    {
+      "clientUid": "client-faiz",
+      "barberId": "barber-farhan",
+      "serviceId": "haircut-beard",
+      "dayOffset": 0,
+      "time": "15:00"
+    },
+    {
+      "clientUid": "client-harish",
+      "barberId": "barber-farhan",
+      "serviceId": "hot-towel-shave",
+      "dayOffset": 1,
+      "time": "16:00"
+    },
+    {
+      "clientUid": "client-ryan",
+      "barberId": "barber-arjun",
+      "serviceId": "beard-trim",
+      "dayOffset": 1,
+      "time": "15:00"
+    },
+    {
+      "clientUid": "client-farah",
+      "barberId": "barber-weijie",
+      "serviceId": "hair-colour",
+      "dayOffset": 1,
+      "time": "15:00"
+    },
+    {
+      "clientUid": "client-irfan",
+      "barberId": "barber-faris",
+      "serviceId": "skin-fade",
+      "dayOffset": 2,
+      "time": "16:00"
+    },
+    {
+      "clientUid": "client-uid",
+      "barberId": "barber-arjun",
+      "serviceId": "beard-trim",
+      "dayOffset": 3,
+      "time": "16:00"
+    },
+    {
+      "clientUid": "client-uid",
+      "barberId": "barber-asyraf",
+      "serviceId": "skin-fade",
+      "dayOffset": -6,
+      "time": "15:00",
+      "status": "completed"
+    },
+    {
+      "clientUid": "client-uid",
+      "barberId": "barber-farhan",
+      "serviceId": "haircut",
+      "dayOffset": -20,
+      "time": "16:00",
+      "status": "completed"
+    },
+    {
+      "clientUid": "client-uid",
+      "barberId": "barber-asyraf",
+      "serviceId": "haircut",
+      "dayOffset": -34,
+      "time": "15:30",
+      "status": "completed"
+    }
+  ],
+  "vouchers": [
+    {
+      "_comment": "expiresInDays is relative to today (negative = already expired)."
+    },
+    {
+      "clientUid": "client-uid",
+      "code": "GIFT-WELC",
+      "percent": 10,
+      "source": "manual",
+      "status": "active",
+      "expiresInDays": 30,
+      "note": "Welcome gift"
+    },
+    {
+      "clientUid": "client-uid",
+      "code": "LOYAL-7K3Q",
+      "percent": 20,
+      "source": "loyalty",
+      "status": "used",
+      "expiresInDays": 10
+    },
+    {
+      "clientUid": "client-uid",
+      "code": "GIFT-RAYA",
+      "percent": 15,
+      "source": "manual",
+      "status": "active",
+      "expiresInDays": -5
+    },
+    {
+      "clientUid": "client-jason",
+      "code": "LOYAL-JW10",
+      "percent": 20,
+      "source": "loyalty",
+      "status": "active",
+      "expiresInDays": 21
+    },
+    {
+      "clientUid": "client-ryan",
+      "code": "LOYAL-RN05",
+      "percent": 20,
+      "source": "loyalty",
+      "status": "active",
+      "expiresInDays": 25
+    }
+  ]
+}
